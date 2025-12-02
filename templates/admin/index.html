@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+
+{% block inner_content %}
+<h1 class="spo-page-title">Quản lí SPO BOOKING</h1>
+
+<div class="app-list">
+  {% for app in app_list %}
+    <section class="app-section">
+      <h2>{{ app.name }}</h2>
+      <ul>
+        {% for model in app.models %}
+          <li><a href="{{ model.admin_url }}">{{ model.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>
+{% endblock inner_content %}

@@ -1,0 +1,171 @@
+
+}
+
+
+body {
+  background-color: #f8f9fa;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2 {
+  color: #2c3e50;
+}
+
+.card {
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+table th, table td {
+  vertical-align: middle !important;
+}
+
+.badge {
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex: 1;
+}
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #00994c;
+}
+
+
+.navbar .user-menu {
+  position: static;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+
+.booking-wrapper {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+}
+
+
+.booking-wrapper .card {
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+}
+
+.slot-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.slot-btn {
+    min-width: 110px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.15s;
+}
+
+.slot-btn.free:hover {
+    background: #ecfdf5;
+    border-color: #0ea77f;
+    color: #0b3b30;
+}
+
+.slot-btn.booked {
+    background: #e5e7eb;
+    border-color: #d1d5db;
+    color: #9ca3af;
+    cursor: not-allowed;
+    font-weight: 600;
+}
+
+.slot-btn.selected {
+    background: #0ea77f;
+    border-color: #0ea77f;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+
+.time-slots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+
+.time-slot-btn {
+    position: relative;
+    min-width: 130px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #ffffff;
+    color: #333;
+    transition: all 0.2s ease;
+}
+
+
+.time-slot-btn input {
+    display: none;
+}
+
+
+.time-slot-btn span {
+    display: block;
+}
+
+
+.time-slot-btn:hover {
+    border-color: #00b081;
+    box-shadow: 0 0 0 2px rgba(0,176,129,0.15);
+}
+
+
+.time-slot-btn input:checked + span {
+    background-color: #006d3a;
+    color: #fff;
+    border-radius: 6px;
+}
+
+
+.time-slot-btn.disabled {
+    background-color: #f0f0f0;
+    color: #999;
+    border-style: dashed;
+    cursor: not-allowed;
+}

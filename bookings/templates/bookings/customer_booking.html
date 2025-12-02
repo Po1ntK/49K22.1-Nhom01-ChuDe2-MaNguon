@@ -1,0 +1,220 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt lịch sân</title>
+
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/booking.css' %}">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+
+
+<nav class="navbar">
+  <div class="nav-container">
+
+    <div class="nav-left">
+      <a href="{% url 'home_page' %}" class="logo">
+        <img src="{% static 'home/logo.png' %}" alt="SPO Booking Logo">
+        <span class="brand">SPO BOOKING</span>
+      </a>
+
+
+      <ul class="nav-links">
+        <li><a href="/news/">Tin tức</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
+      </ul>
+    </div>
+
+    <div class="user-menu">
+      {% if request.user.is_authenticated %}
+        <div class="dropdown">
+          <img src="{% static 'images/avatar-default.png' %}"
+               alt="avatar"
+               class="avatar"
+               id="avatarIcon">
+          <div class="dropdown-content" id="userDropdown">
+            <a href="{% url 'accounts:profile' %}">Thông tin cá nhân</a>
+            <a href="{% url 'accounts:logout' %}">Đăng xuất</a>
+          </div>
+        </div>
+      {% else %}
+        <div class="auth-buttons">
+          <a href="{% url 'accounts:login' %}" class="login-btn">Đăng nhập</a>
+          <a href="{% url 'accounts:register' %}" class="register-btn">Đăng ký</a>
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+</nav>
+
+<div class="container mt-5 booking-wrapper">
+  <div class="card shadow-lg border-0 p-4">
+    <h3 class="text-center mb-4">Đặt lịch sân</h3>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Chọn ngày:</label>
+
+          <input type="text"
+                 id="date-picker"
+                 name="date"
+                 class="form-control"
+                 required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Chọn sân:</label>
+          <select name="court" class="form-select" required>
+            <option value="">-- Chọn sân --</option>
+            {% for court in courts %}
+              <option value="{{ court.id }}">{{ court.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+    <label class="form-label">Chọn khung giờ:</label>
+
+
+    <div id="slot-container" class="slot-grid">
+        <p class="text-muted mb-0">Vui lòng chọn ngày và sân.</p>
+    </div>
+
+
+    <input type="hidden" name="start_time" id="start_time_input" required>
+    <input type="hidden" name="end_time"   id="end_time_input" required>
+</div>
+
+      <div class="mb-3">
+        <label class="form-label">Ghi chú (tuỳ chọn):</label>
+        <textarea name="note" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-success px-4 py-2">
+          Đặt lịch ngay
+        </button>
+      </div>
+    </form>
+
+    {% if messages %}
+      <div class="mt-4">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+
+<script src="{% static 'home/script.js' %}"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+
+    const disabledDates = JSON.parse('{{ disabled_dates_json|escapejs }}');
+
+    flatpickr("#date-picker", {
+      altInput: true,
+      altFormat: "d/m/Y",
+      dateFormat: "Y-m-d",
+      minDate: "{{ min_date|date:'Y-m-d' }}",
+      maxDate: "{{ max_date|date:'Y-m-d' }}",
+      disable: disabledDates,
+      locale: {
+        firstDayOfWeek: 1
+      }
+    });
+  });
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const dateInput   = document.getElementById("date-picker");
+  const courtSelect = document.querySelector('select[name="court"]');
+  const slotContainer = document.getElementById("slot-container");
+  const startInput  = document.getElementById("start_time_input");
+  const endInput    = document.getElementById("end_time_input");
+
+  const slotsUrl = "{% url 'bookings:get_slots' %}";
+
+  function renderSlots(slots) {
+      slotContainer.innerHTML = "";
+      startInput.value = "";
+      endInput.value = "";
+
+      if (!slots.length) {
+          slotContainer.innerHTML =
+              '<p class="text-muted mb-0">Không có khung giờ nào cho ngày này.</p>';
+          return;
+      }
+
+      slots.forEach(slot => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "slot-btn " + (slot.is_booked ? "booked" : "free");
+          btn.textContent = slot.label;
+          btn.dataset.start = slot.start;
+          btn.dataset.end   = slot.end;
+
+          if (slot.is_booked) {
+              btn.disabled = true;
+          } else {
+              btn.addEventListener("click", function () {
+                  document.querySelectorAll(".slot-btn.free")
+                      .forEach(b => b.classList.remove("selected"));
+                  btn.classList.add("selected");
+                  startInput.value = slot.start;
+                  endInput.value   = slot.end;
+              });
+          }
+
+          slotContainer.appendChild(btn);
+      });
+  }
+
+  function loadSlots() {
+      const dateVal  = dateInput.value;
+      const courtVal = courtSelect.value;
+
+      if (!dateVal || !courtVal) {
+          slotContainer.innerHTML =
+              '<p class="text-muted mb-0">Vui lòng chọn ngày và sân.</p>';
+          startInput.value = "";
+          endInput.value   = "";
+          return;
+      }
+
+      fetch(`${slotsUrl}?date=${dateVal}&court_id=${courtVal}`)
+          .then(resp => resp.json())
+          .then(data => { renderSlots(data.slots || []); })
+          .catch(() => {
+              slotContainer.innerHTML =
+                  '<p class="text-danger mb-0">Lỗi tải khung giờ, vui lòng thử lại.</p>';
+          });
+  }
+
+  dateInput.addEventListener("change", loadSlots);
+  courtSelect.addEventListener("change", loadSlots);
+
+  if (dateInput.value && courtSelect.value) {
+      loadSlots();
+  }
+});
+</script>
+
+</body>
+</html>

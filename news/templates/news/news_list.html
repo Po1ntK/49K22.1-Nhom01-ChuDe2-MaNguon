@@ -1,0 +1,113 @@
+
+{% load static %}
+<head>
+    <link rel="stylesheet" href="{% static 'css/news.css' %}">
+    <nav class="navbar">
+   <div class="nav-container">
+
+    <div class="nav-left">
+
+      <a href="{% url 'home_page' %}" class="logo">
+        <img src="{% static 'home/logo.png' %}" alt="SPO Booking Logo">
+        <span class="brand">SPO BOOKING</span>
+      </a>
+
+
+      <ul class="nav-links">
+        <li><a href="/news/">Tin tức</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
+      </ul>
+    </div>
+
+        <div class="user-menu">
+        {% if request.user.is_authenticated %}
+          <div class="dropdown">
+    <img src="{% static 'images/avatar-default.png' %}" alt="avatar" class="avatar" id="avatarIcon">
+    <div class="dropdown-content" id="userDropdown">
+      <a href="{% url 'accounts:profile' %}">Thông tin cá nhân</a>
+      <a href="{% url 'accounts:logout' %}">Đăng xuất</a>
+    </div>
+  </div>
+        {% else %}
+          <div class="auth-buttons">
+            <a href="{% url 'accounts:login' %}" class="login-btn">Đăng nhập</a>
+            <a href="{% url 'accounts:register' %}" class="register-btn">Đăng ký</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+</head>
+<body>
+<link rel="stylesheet" href="{% static 'css/news.css' %}">
+<div class="news-container">
+    <h2 class="news-title">Tin tức</h2>
+
+    <div class="news-list">
+        {% for post in posts %}
+        <a href="{% url 'news:detail' post.slug %}" class="news-item">
+            <img src="{% if post.thumbnail %}{{ post.thumbnail.url }}{% else %}{% static 'news/default-thumb.jpg' %}{% endif %}"
+     class="news-thumb">
+
+            <div class="news-info">
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.short_description }}</p>
+                <span class="news-date">{{ post.created_at|date:"d/m/Y" }}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+<script src="{% static 'home/script.js' %}"></script>
+</body>
+<footer class="footer">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <div class="footer-container">
+
+
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="{% static 'home/logo.png' %}" alt="">
+        <span>SPO BOOKING</span>
+      </div>
+      <p class="footer-desc">
+        Hệ thống sân cầu lông chuyên nghiệp, mang đến trải nghiệm chơi tốt nhất cho khách hàng.
+      </p>
+    </div>
+
+
+    <div class="footer-col">
+      <h3>Liên kết nhanh</h3>
+      <ul>
+        <li><a href="#">Sân cầu lông</a></li>
+        <li><a href="#">Cách thức</a></li>
+        <li><a href="#">Lợi ích</a></li>
+        <li><a href="#">Về chúng tôi</a></li>
+      </ul>
+    </div>
+
+
+    <div class="footer-col">
+      <h3>Hỗ trợ</h3>
+      <ul>
+        <li><a href="#">Trung tâm trợ giúp</a></li>
+        <li><a href="#">Điều khoản dịch vụ</a></li>
+        <li><a href="#">Chính sách bảo mật</a></li>
+        <li><a href="#">Câu hỏi thường gặp</a></li>
+      </ul>
+    </div>
+
+
+    <div class="footer-col">
+      <h3>Liên hệ</h3>
+      <ul>
+        <li>📞 1900 xxxx</li>
+        <li>📧 support@spobooking.vn</li>
+        <li>📍 Địa chỉ sân cầu lông - Liên Chiểu, Đà Nẵng</li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+

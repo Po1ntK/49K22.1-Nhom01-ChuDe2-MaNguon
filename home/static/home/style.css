@@ -1,0 +1,244 @@
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: #f1fff9;
+  color: #123;
+}
+
+
+.navbar { background: #fff; border-bottom: 1px solid rgba(0,0,0,0.04); }
+.navbar .container { display:flex; justify-content:space-between; align-items:center; padding:14px 60px; }
+.logo { display:flex; align-items:center; gap:12px; }
+.logo img { width:48px; height:48px; object-fit:cover; border-radius:6px; }
+.brand { font-weight:700; color:#0b3b30; }
+
+.nav-actions { display:flex; gap:14px; align-items:center; }
+.link.login { color:#0b3b30; text-decoration:none; padding:6px 10px; }
+.btn.signup { background:#0ea77f; color:#fff; padding:8px 14px; border-radius:10px; text-decoration:none; }
+
+
+.hero { display:flex; align-items:center; gap:40px; padding:60px; max-width:1200px; margin:24px auto; }
+.hero-left { flex:1; }
+.hero-right { flex:1; display:flex; justify-content:center; }
+.hero-right img { width:100%; max-width:560px; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,0.06); }
+
+h1 { font-size: 40px; line-height:1.05; color:#0b2a27; margin-bottom:18px; }
+.highlight { color:#00b081; }
+.lead { color:#466; margin-bottom:22px; }
+
+
+.btn { display:inline-block; text-decoration:none; border-radius:8px; padding:10px 18px; }
+.primary { background:#00b081; color:white; }
+.outline { background:transparent; border:2px solid #00b081; color:#00b081; }
+
+
+@media (max-width: 900px) {
+  .hero { flex-direction:column; padding:30px; }
+  .navbar .container { padding:12px 20px; }
+  .hero-right img { max-width:100%; }
+}
+
+
+h1 {
+  font-size: 52px;
+  line-height: 1.1;
+  color: #0b2a27;
+  margin-bottom: 20px;
+}
+
+.lead {
+  font-size: 20px;
+  color: #466;
+  margin-bottom: 26px;
+}
+
+
+.stats {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 60px;
+  margin-top: 40px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat h3 {
+  font-size: 30px;
+  color: #00b081;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.stat p {
+  color: #244;
+  font-weight: 500;
+}
+
+.user-menu {
+  position: absolute;
+  right: 30px;
+  top: 25px;
+}
+
+.auth-buttons a {
+  margin-left: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #00796b;
+}
+
+.auth-buttons .register-btn {
+  background-color: #009688;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #0ea77f;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background-color: #fff;
+  min-width: 180px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  padding: 10px 0;
+  z-index: 999;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 10px 16px;
+  color: #333;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.dropdown-content a:hover {
+  background-color: #f5f5f5;
+}
+
+
+.dropdown-content.show {
+  display: block;
+}
+
+.footer {
+  background-color: #0c1524;
+  padding: 60px 0;
+  color: #e5e7eb;
+}
+
+.footer-container {
+  width: 90%;
+  max-width: 1400px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 50px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo img {
+  width: 40px;
+  height: 40px;
+}
+
+.footer-logo span {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.footer-desc {
+  margin-top: 15px;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.footer-col h3 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: white;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-col ul li {
+  margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+  text-decoration: none;
+  color: #cbd5e1;
+  transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+  color: #38bdf8;
+}
+
+
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #00994c;
+}
+
+
+.navbar .user-menu {
+  position: static;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}

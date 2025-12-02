@@ -1,0 +1,73 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin/custom.css' %}">
+{% endblock extrastyle %}
+
+
+{% block branding %}{% endblock branding %}
+{% block nav-global %}{% endblock nav-global %}
+
+
+{% block content %}
+<div class="spo-layout">
+
+  {# Sidebar chỉ hiện khi đã đăng nhập #}
+  {% if request.user.is_authenticated %}
+  <aside class="spo-sidebar">
+    <a href="{% url 'home_page' %}" class="logo">
+      <img src="{% static 'home/logo.png' %}" alt="SPO Booking Logo">
+      <span class="brand">SPO BOOKING</span>
+    </a>
+
+    <ul class="spo-menu">
+      <li>
+        <a href="/admin/auth/user/">
+          QUẢN LÍ TÀI KHOẢN
+        </a>
+      </li>
+      <li>
+        <a href="/admin/bookings/bookings/">
+          QUẢN LÍ ĐẶT SÂN
+        </a>
+      </li>
+      <li>
+        <a href="/admin/courts/court/">
+          QUẢN LÍ SÂN
+        </a>
+      </li>
+      <li>
+        <a href="/admin/news/post/">
+          QUẢN LÍ BÀI ĐĂNG
+        </a>
+      </li>
+      <li>
+        <a href="{% url 'admin:logout' %}">ĐĂNG XUẤT</a>
+      </li>
+    </ul>
+  </aside>
+  {% endif %}
+
+  <main class="spo-main">
+
+
+    {% if messages %}
+      <ul class="messagelist">
+        {% for message in messages %}
+          <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+            {{ message }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="spo-card">
+
+      {% block inner_content %}{% endblock inner_content %}
+    </div>
+  </main>
+</div>
+{% endblock content %}

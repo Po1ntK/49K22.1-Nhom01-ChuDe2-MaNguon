@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SPO Booking - Trang chủ</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+     <div class="nav-container">
+
+    <div class="nav-left">
+      <a href="{% url 'home_page' %}" class="logo">
+        <img src="{% static 'home/logo.png' %}" alt="SPO Booking Logo">
+        <span class="brand">SPO BOOKING</span>
+      </a>
+
+
+      <ul class="nav-links">
+        <li><a href="/news/">Tin tức</a></li>
+
+        <li><a href="#contact">Liên hệ</a></li>
+
+      </ul>
+    </div>
+
+        <div class="user-menu">
+        {% if request.user.is_authenticated %}
+          <div class="dropdown">
+    <img src="{% static 'images/avatar-default.png' %}" alt="avatar" class="avatar" id="avatarIcon">
+    <div class="dropdown-content" id="userDropdown">
+      <a href="{% url 'accounts:profile' %}">Thông tin cá nhân</a>
+      <a href="{% url 'accounts:logout' %}">Đăng xuất</a>
+    </div>
+  </div>
+        {% else %}
+          <div class="auth-buttons">
+            <a href="{% url 'accounts:login' %}" class="login-btn">Đăng nhập</a>
+            <a href="{% url 'accounts:register' %}" class="register-btn">Đăng ký</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+  <main class="hero">
+    <div class="hero-left">
+      <h1>Đặt sân cầu lông <span class="highlight">dễ dàng</span>, chơi thoải mái</h1>
+      <p class="lead">Hệ thống 3 sân cầu lông chất lượng cao với đầy đủ tiện nghi. Đặt online nhanh chóng, tiện lợi 24/7.</p>
+
+      <div class="hero-cta">
+        <a href="{% url 'bookings:customer_booking' %}" class="btn primary">Khám phá ngay</a>
+        <a href="#" class="btn outline">Xem video</a>
+      </div>
+<div class="stats">
+  <div class="stat">
+    <h3>3</h3>
+    <p>Sân cầu lông</p>
+  </div>
+  <div class="stat">
+    <h3>2K+</h3>
+    <p>Lượt đặt</p>
+  </div>
+  <div class="stat">
+    <h3>4.9 ⭐</h3>
+    <p>Đánh giá</p>
+  </div>
+</div>
+    </div>
+
+    <div class="hero-right">
+      <img src="{% static 'home/badminton_court.jpg' %}" alt="Sân cầu lông">
+    </div>
+  </main>
+  <script src="{% static 'chatbot/widget.js' %}"></script>
+
+<footer class="footer">
+  <div class="footer-container">
+
+
+    <div class="footer-col">
+      <div class="footer-logo">
+        <img src="{% static 'home/logo.png' %}" alt="">
+        <span>SPO BOOKING</span>
+      </div>
+      <p class="footer-desc">
+        Hệ thống sân cầu lông chuyên nghiệp, mang đến trải nghiệm chơi tốt nhất cho khách hàng.
+      </p>
+    </div>
+
+
+    <div class="footer-col">
+      <h3>Liên kết nhanh</h3>
+      <ul>
+        <li><a href="#">Sân cầu lông</a></li>
+        <li><a href="#">Cách thức</a></li>
+        <li><a href="#">Lợi ích</a></li>
+        <li><a href="#">Về chúng tôi</a></li>
+      </ul>
+    </div>
+
+
+    <div class="footer-col">
+      <h3>Hỗ trợ</h3>
+      <ul>
+        <li><a href="#">Trung tâm trợ giúp</a></li>
+        <li><a href="#">Điều khoản dịch vụ</a></li>
+        <li><a href="#">Chính sách bảo mật</a></li>
+        <li><a href="#">Câu hỏi thường gặp</a></li>
+      </ul>
+    </div>
+
+
+    <div class="footer-col">
+      <h3>Liên hệ</h3>
+      <ul>
+        <li>📞 1900 xxxx</li>
+        <li>📧 support@spobooking.vn</li>
+        <li>📍 Địa chỉ sân cầu lông - Liên Chiểu, Đà Nẵng</li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+  <script src="{% static 'home/script.js' %}"></script>
+</body>
+</html>
